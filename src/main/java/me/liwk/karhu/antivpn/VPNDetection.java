@@ -11,7 +11,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Lookup against VPNDetection's keyless API (https://vpndetection.io/terms#no-key).
+ * Lookup against VPNDetection's API, which needs no key to try it (https://vpndetection.io/terms#no-key).
  */
 public final class VPNDetection {
 
@@ -21,11 +21,15 @@ public final class VPNDetection {
     /**
      * Blocking lookup, must never be called from the main thread.
      *
+     * @param key an optional API key, empty for none
      * @return whether the address is a VPN, Tor exit or privacy relay, or null when the API gave no answer
      */
-    public static Boolean isAnonymous(String address) throws IOException {
+    public static Boolean isAnonymous(String address, String key) throws IOException {
         HttpURLConnection request = (HttpURLConnection) new URL("https://api.vpndetection.io/" + address).openConnection();
         request.setRequestProperty("User-Agent", "KarhuAC");
+        if (key != null && !key.isEmpty()) {
+            request.setRequestProperty("Authorization", "Bearer " + key);
+        }
         request.setConnectTimeout(3000);
         request.setReadTimeout(4000);
 

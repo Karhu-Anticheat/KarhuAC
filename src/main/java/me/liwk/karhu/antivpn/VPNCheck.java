@@ -46,7 +46,7 @@ public class VPNCheck {
 
     private static Boolean checkVPN(String address) throws Exception {
         if ("vpndetection".equalsIgnoreCase(Karhu.getInstance().getConfigManager().getAntivpnProvider())) {
-            Boolean anonymous = VPNDetection.isAnonymous(address);
+            Boolean anonymous = VPNDetection.isAnonymous(address, Karhu.getInstance().getConfigManager().getAntivpnVpndetectionKey());
             if (anonymous == null) {
                 return null;
             }
