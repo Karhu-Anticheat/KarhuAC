@@ -99,6 +99,8 @@ unallowed-brands: #This is case sensitive
 
 anti-vpn:
   enabled: true
+  provider: 'proxycheck' #Providers, (proxycheck, vpndetection). vpndetection needs no key; malicious-check needs proxycheck
+  vpndetection-key: '' #Optional free key from https://app.vpndetection.io, for regular use with vpndetection
   proxy-check: true
   malicious-check: true
   bypass:
