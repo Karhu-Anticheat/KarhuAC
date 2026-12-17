@@ -99,6 +99,8 @@ unallowed-brands: #This is case sensitive
 
 anti-vpn:
   enabled: true
+  provider: 'proxycheck' #Providers, (proxycheck, ip2locationio). malicious-check needs proxycheck
+  ip2locationio-key: '' #Optional free key from https://www.ip2location.io. Without a key 1,000 lookups a day, with a free key 50,000 a month. The free plan flags public proxies, web proxies and Tor, VPN detection needs a paid plan
   proxy-check: true
   malicious-check: true
   bypass:

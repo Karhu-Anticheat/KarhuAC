@@ -45,6 +45,14 @@ public class VPNCheck {
     }
 
     private static Boolean checkVPN(String address) throws Exception {
+        if ("ip2locationio".equalsIgnoreCase(Karhu.getInstance().getConfigManager().getAntivpnProvider())) {
+            Boolean proxy = IP2LocationIO.isProxy(address, Karhu.getInstance().getConfigManager().getAntivpnIp2locationioKey());
+            if (proxy == null) {
+                return null;
+            }
+            return proxy && Karhu.getInstance().getConfigManager().isProxycheck();
+        }
+
         String[] dataFromIP = JsonReader.getData(address);
 
         if(dataFromIP[0] == null || dataFromIP[2] == null) {
